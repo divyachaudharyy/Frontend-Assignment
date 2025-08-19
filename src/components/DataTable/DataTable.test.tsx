@@ -7,7 +7,7 @@ interface User {
   city: string;
 }
 
-const columns = [
+const columns: { key: string; title: string; dataIndex: keyof User; sortable?: boolean }[] = [
   { key: "1", title: "Name", dataIndex: "name", sortable: true },
   { key: "2", title: "Age", dataIndex: "age", sortable: true },
   { key: "3", title: "City", dataIndex: "city" },
@@ -53,6 +53,7 @@ describe("DataTable Component", () => {
     render(<DataTable data={data} columns={columns} />);
     const ageHeader = screen.getByText("Age");
     fireEvent.click(ageHeader); // trigger sort
-    expect(ageHeader).toHaveTextContent("Age↑" || "Age↓");
+    expect(ageHeader).toHaveTextContent(/Age(↑|↓)/);
   });
 });
+
